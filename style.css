@@ -1,0 +1,21 @@
+async function sendVideo() {
+  const file = document.getElementById("videoFile").files[0];
+  const link = document.getElementById("videoLink").value;
+  const status = document.getElementById("status");
+
+  if (!file && !link) {
+    status.innerText = "Pehle video ya link do";
+    return;
+  }
+
+  status.innerText = "Backend ko bhej rahe hain...";
+
+  const res = await fetch("WORKER_URL_YAHAN", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ videoLink: link || "file-selected" })
+  });
+
+  const data = await res.json();
+  status.innerText = data.message;
+}
